@@ -1,0 +1,31 @@
+[project]
+name = "redaction-mcp"
+version = "0.1.0"
+description = "MCP server for document ingestion, PII/PHI redaction, and secure enterprise storage"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2.0",
+    "aiofiles>=24.1.0",
+    "aioboto3>=13.2.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "cryptography>=43.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "moto[s3]>=5.0.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
